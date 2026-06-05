@@ -1,0 +1,24 @@
+# API 密钥（切勿提交！）
+config.yaml
+
+# 生成的输出文件
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# 测试脚本
+test_*.sh
+test_*.py
+
+# 临时文件
+*.tmp
+*.swp
+*~

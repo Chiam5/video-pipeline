@@ -1,0 +1,41 @@
+# 短视频全自动工作流 — 配置文件
+# 复制此文件为 config.yaml 并填入你自己的 API 密钥
+
+llm:
+  # DeepSeek：负责所有文字工作（选题/文案/分镜）
+  base_url: "https://api.deepseek.com/v1"
+  api_key: "你的DeepSeek-API密钥"
+  model: "deepseek-chat"
+  temperature: 0.7
+
+image_gen:
+  # Agnes AI：负责图片生成
+  base_url: "https://apihub.agnes-ai.com/v1"
+  api_key: "你的Agnes-AI-API密钥"
+  model: "agnes-image-2.1-flash"
+  default_size: "576x1024"           # 9:16 竖屏
+  default_negative_prompt: "cartoon, anime, illustration, text, watermark, blurry, low quality"
+
+video_gen:
+  # Agnes AI：负责文生视频
+  base_url: "https://apihub.agnes-ai.com/v1"
+  api_key: "你的Agnes-AI-API密钥"
+  model: "agnes-video-v2.0"
+  width: 576
+  height: 1024
+  frame_rate: 24
+  poll_interval_sec: 10              # 轮询视频生成结果的间隔（秒）
+  max_wait_sec: 90                   # 最多等90秒，超时自动切FFmpeg备用方案
+
+tts:
+  provider: "edge-tts"               # 本地 edge-tts，无需 API
+  voice: "zh-CN-XiaoxiaoNeural"
+  rate: "+0%"
+  output_format: "mp3"
+
+output:
+  dir: "./output"
+  video_width: 1080
+  video_height: 1920
+  fps: 30
+  format: "mp4"
