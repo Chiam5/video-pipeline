@@ -7,7 +7,12 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PYTHON="/Users/will/.workbuddy/binaries/python/envs/video_pipeline/bin/python3"
+# 优先使用项目内 venv，否则回退系统 python
+if [ -f "$SCRIPT_DIR/venv/bin/python3" ]; then
+    PYTHON="$SCRIPT_DIR/venv/bin/python3"
+else
+    PYTHON="python3"
+fi
 
 echo "========================================"
 echo "  短视频工作流 启动"
